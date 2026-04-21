@@ -1,0 +1,37 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradingView Lite | Live Market</title>
+    <!-- Chart.js for data visualization -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        :root { --bg: #0e1117; --card: #161a20; --green: #22c55e; --red: #ef4444; --text: #e2e8f0; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; height: 100vh; }
+        .sidebar { width: 250px; background: var(--card); border-right: 1px solid #333; padding: 20px; }
+        .main-content { flex: 1; padding: 20px; }
+        .watchlist-item { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #333; }
+        .price-up { color: var(--green); }
+        .price-down { color: var(--red); }
+        .chart-container { background: var(--card); padding: 20px; border-radius: 12px; }
+        canvas { width: 100% !important; height: 350px !important; }
+    </style>
+</head>
+<body>
+    <div class="sidebar"><h2>Watchlist</h2><div id="watchlist"><div class="watchlist-item"><span>BTC/USD</span> <span id="btc-price" class="price-up">$64,231</span></div></div></div>
+    <div class="main-content"><div class="chart-container"><h3>Market</h3><canvas id="marketChart"></canvas></div></div>
+    <script>
+        const ctx = document.getElementById('marketChart').getContext('2d');
+        let chartData = [64000, 64200, 63800, 64100];
+        const marketChart = new Chart(ctx, { type: 'line', data: { labels: ['1', '2', '3', '4'], datasets: [{ data: chartData, borderColor: '#22c55e', fill: true }] }, options: { responsive: true, plugins: { legend: { display: false } } } });
+        function updatePrices() {
+            let change = (Math.random() - 0.5) * 50;
+            chartData.push(chartData[chartData.length-1] + change);
+            chartData.shift();
+            marketChart.update();
+        }
+        setInterval(updatePrices, 2000);
+    </script>
+</body>
+</html>
